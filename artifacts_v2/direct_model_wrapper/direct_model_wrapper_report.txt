@@ -1,0 +1,47 @@
+Direct Model Wrapper Prototype Report
+============================================
+params_loaded: True
+direct_pointer_api: True
+requires_tvm_runtime: False
+requires_dltensor: False
+requires_malloc: False
+compile_success: True
+run_success: True
+max_abs_err: 1.90734863e-06
+mean_abs_err: 7.94728578e-07
+argmax_action: 5
+ready_for_aideck_step: True
+
+Generated Files:
+- artifacts_v2/direct_model_wrapper/model_weights.h
+- artifacts_v2/direct_model_wrapper/model_weights.c
+- artifacts_v2/direct_model_wrapper/model_run.h
+- artifacts_v2/direct_model_wrapper/model_run.c
+- artifacts_v2/direct_model_wrapper/test_model_run.c
+- artifacts_v2/direct_model_wrapper/Makefile
+- artifacts_v2/direct_model_wrapper/test_output.txt
+- artifacts_v2/direct_model_wrapper/direct_model_wrapper_report.json
+- artifacts_v2/direct_model_wrapper/direct_model_wrapper_report.txt
+
+Implemented Ops:
+- head linear + bias + relu: state[7] -> head[512]
+- fixed tau midpoint grid and cos basis from exported Relax metadata
+- cos(tau * basis): [32,64]
+- cos_embedding linear + bias + relu: [32,64] -> [32,512]
+- head/cos embedding elementwise multiply: [32,512]
+- hidden_layer linear + bias + relu: [32,512] -> [32,512]
+- hidden_layer_2 linear + bias + relu: [32,512] -> [32,512]
+- output_layer linear + bias without relu: [32,512] -> [32,12]
+- mean over num_taus axis: [32,12] -> action[12]
+- argmax over action[12]
+
+Missing Ops:
+- none
+
+Limitations:
+- Prototype is static-shape only: state_size=7, num_taus=32, n_cos=64, layer_size=512, action_size=12.
+- Uses scalar C loops and libm cosf; no GAP8/PULP intrinsics or memory tiling yet.
+- Weights are compiled as const float arrays in model_weights.c; no flash/section placement is configured.
+- No TVM runtime is required by the generated wrapper, but this has not been cross-compiled for AI-deck.
+- Stack intermediates are small, but the static weights are about 2.17 MiB, which must be reconciled with target memory/flash.
+- The C reference check compares against a Python/Numpy implementation of the same exported Relax graph for one deterministic input.

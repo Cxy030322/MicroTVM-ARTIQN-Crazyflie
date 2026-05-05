@@ -1,0 +1,204 @@
+{
+  "argmax_action": 5,
+  "argmax_signatures": [
+    "int model_argmax12(const float* action12)",
+    "int model_run_argmax(const float* state7, float* action12)"
+  ],
+  "compile_command": "gcc -O3 -std=c11 -Wall -Wextra model_weights.c model_run.c test_model_run.c -lm -o test_model_run",
+  "compile_result": {
+    "command": [
+      "make"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "gcc -O3 -std=c11 -Wall -Wextra model_weights.c model_run.c test_model_run.c -lm -o test_model_run\n",
+    "success": true
+  },
+  "compile_success": true,
+  "config": {
+    "action_size": 12,
+    "artifacts_version": 2,
+    "checkpoint": "/home/cxy/work/TVM/IQN.pth",
+    "device": "cpu",
+    "example_input_dtype": "float32",
+    "example_input_shape": [
+      1,
+      7
+    ],
+    "layer_size": 512,
+    "n_cos": 64,
+    "num_taus": 32,
+    "param_count": 10,
+    "params_name": "iqn_deploy_params.npz",
+    "pt2_name": "iqn_deploy_exported.pt2",
+    "relax_ir_name": "iqn_deploy_relax_ir.py",
+    "state_size": 7,
+    "tau_high": 1.0,
+    "tau_low": 0.0
+  },
+  "constants_source": "Relax metadata constants",
+  "cos_basis_preview": [
+    0.0,
+    3.1415927410125732,
+    6.2831854820251465,
+    9.42477798461914,
+    12.566370964050293
+  ],
+  "direct_pointer_api": true,
+  "forbidden_token_hits": {},
+  "generated_files": [
+    "artifacts_v2/direct_model_wrapper/model_weights.h",
+    "artifacts_v2/direct_model_wrapper/model_weights.c",
+    "artifacts_v2/direct_model_wrapper/model_run.h",
+    "artifacts_v2/direct_model_wrapper/model_run.c",
+    "artifacts_v2/direct_model_wrapper/test_model_run.c",
+    "artifacts_v2/direct_model_wrapper/Makefile",
+    "artifacts_v2/direct_model_wrapper/test_output.txt",
+    "artifacts_v2/direct_model_wrapper/direct_model_wrapper_report.json",
+    "artifacts_v2/direct_model_wrapper/direct_model_wrapper_report.txt"
+  ],
+  "implemented_ops": [
+    "head linear + bias + relu: state[7] -> head[512]",
+    "fixed tau midpoint grid and cos basis from exported Relax metadata",
+    "cos(tau * basis): [32,64]",
+    "cos_embedding linear + bias + relu: [32,64] -> [32,512]",
+    "head/cos embedding elementwise multiply: [32,512]",
+    "hidden_layer linear + bias + relu: [32,512] -> [32,512]",
+    "hidden_layer_2 linear + bias + relu: [32,512] -> [32,512]",
+    "output_layer linear + bias without relu: [32,512] -> [32,12]",
+    "mean over num_taus axis: [32,12] -> action[12]",
+    "argmax over action[12]"
+  ],
+  "limitations": [
+    "Prototype is static-shape only: state_size=7, num_taus=32, n_cos=64, layer_size=512, action_size=12.",
+    "Uses scalar C loops and libm cosf; no GAP8/PULP intrinsics or memory tiling yet.",
+    "Weights are compiled as const float arrays in model_weights.c; no flash/section placement is configured.",
+    "No TVM runtime is required by the generated wrapper, but this has not been cross-compiled for AI-deck.",
+    "Stack intermediates are small, but the static weights are about 2.17 MiB, which must be reconciled with target memory/flash.",
+    "The C reference check compares against a Python/Numpy implementation of the same exported Relax graph for one deterministic input."
+  ],
+  "max_abs_err": 1.90734863e-06,
+  "mean_abs_err": 7.94728578e-07,
+  "missing_ops": [],
+  "model_run_signature": "void model_run(const float* state7, float* action12)",
+  "output_dir": "artifacts_v2/direct_model_wrapper",
+  "params_file": "artifacts_v2/iqn_deploy_params.npz",
+  "params_loaded": true,
+  "params_shapes": {
+    "param_0_head_weight": {
+      "dtype": "float32",
+      "nbytes": 14336,
+      "shape": [
+        512,
+        7
+      ]
+    },
+    "param_1_head_bias": {
+      "dtype": "float32",
+      "nbytes": 2048,
+      "shape": [
+        512
+      ]
+    },
+    "param_2_cos_embedding_weight": {
+      "dtype": "float32",
+      "nbytes": 131072,
+      "shape": [
+        512,
+        64
+      ]
+    },
+    "param_3_cos_embedding_bias": {
+      "dtype": "float32",
+      "nbytes": 2048,
+      "shape": [
+        512
+      ]
+    },
+    "param_4_hidden_layer_weight": {
+      "dtype": "float32",
+      "nbytes": 1048576,
+      "shape": [
+        512,
+        512
+      ]
+    },
+    "param_5_hidden_layer_bias": {
+      "dtype": "float32",
+      "nbytes": 2048,
+      "shape": [
+        512
+      ]
+    },
+    "param_6_hidden_layer_2_weight": {
+      "dtype": "float32",
+      "nbytes": 1048576,
+      "shape": [
+        512,
+        512
+      ]
+    },
+    "param_7_hidden_layer_2_bias": {
+      "dtype": "float32",
+      "nbytes": 2048,
+      "shape": [
+        512
+      ]
+    },
+    "param_8_output_layer_weight": {
+      "dtype": "float32",
+      "nbytes": 24576,
+      "shape": [
+        12,
+        512
+      ]
+    },
+    "param_9_output_layer_bias": {
+      "dtype": "float32",
+      "nbytes": 48,
+      "shape": [
+        12
+      ]
+    }
+  },
+  "ready_for_aideck_step": true,
+  "reference_action12": [
+    17.776288986206055,
+    17.821107864379883,
+    17.825857162475586,
+    17.70485496520996,
+    17.952375411987305,
+    18.011075973510742,
+    17.517650604248047,
+    17.16811752319336,
+    17.225305557250977,
+    17.623340606689453,
+    17.33673095703125,
+    17.05812644958496
+  ],
+  "reference_argmax_action": 5,
+  "reference_check": "PASS",
+  "reference_source": "Python/Numpy implementation of exported Relax graph",
+  "requires_dltensor": false,
+  "requires_malloc": false,
+  "requires_tvm_runtime": false,
+  "run_result": {
+    "command": [
+      "./test_model_run"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "state7: -1 -0.5 0 0.5 1 0.25 -0.25\naction12: 17.7762909 17.8211098 17.8258572 17.704855 17.9523735 18.011076 17.5176506 17.1681175 17.2253056 17.6233425 17.336731 17.0581245\nargmax_action=5\nmax_abs_err=1.90734863e-06\nmean_abs_err=7.94728578e-07\nreference_check=PASS\n",
+    "success": true
+  },
+  "run_success": true,
+  "tau_preview": [
+    0.015625,
+    0.046875,
+    0.078125,
+    0.109375,
+    0.140625
+  ],
+  "test_output": "artifacts_v2/direct_model_wrapper/test_output.txt",
+  "uses_packed_api": false
+}

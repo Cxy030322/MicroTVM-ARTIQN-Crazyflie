@@ -1,0 +1,61 @@
+# Python / local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+tvm_venv/
+env/
+
+# Build outputs
+BUILD/
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.a
+*.so
+*.dll
+*.dylib
+*.elf
+*.map
+*.hex
+*.img
+
+# Generated model / training artifacts
+*.pth
+*.pt
+*.npz
+*.onnx
+*.tflite
+*.bin
+model_weights.bin
+
+# Local executable test outputs
+artifacts_v2/direct_model_wrapper/test_model_run
+
+# Full external source trees and checked-out SDK/example mirrors
+TVM/
+tvm/
+src/tvm/
+aideck-gap8-examples/
+gap_sdk/
+gap_riscv_toolchain/
+
+# Docker/cache/log clutter
+.docker/
+docker-cache/
+.cache/
+*.log
+logs/
+
+# Editor / OS files
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db

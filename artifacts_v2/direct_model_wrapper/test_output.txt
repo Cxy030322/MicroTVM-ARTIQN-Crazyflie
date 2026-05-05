@@ -1,0 +1,10 @@
+$ make
+gcc -O3 -std=c11 -Wall -Wextra model_weights.c model_run.c test_model_run.c -lm -o test_model_run
+
+$ ./test_model_run
+state7: -1 -0.5 0 0.5 1 0.25 -0.25
+action12: 17.7762909 17.8211098 17.8258572 17.704855 17.9523735 18.011076 17.5176506 17.1681175 17.2253056 17.6233425 17.336731 17.0581245
+argmax_action=5
+max_abs_err=1.90734863e-06
+mean_abs_err=7.94728578e-07
+reference_check=PASS
